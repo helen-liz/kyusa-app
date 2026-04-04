@@ -1,18 +1,28 @@
 import 'package:flutter/material.dart';
-import 'login.dart';
+import 'screens/login_screen.dart';
 
 void main() {
-  runApp(const KyusaApp());
+  runApp(const MyApp());
 }
 
-class KyusaApp extends StatelessWidget {
-  const KyusaApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+
+      /// App title
+      title: 'Kyusa App',
+
+      /// Theme (optional but nice)
+      theme: ThemeData(
+        primarySwatch: Colors.teal,
+      ),
+
+      /// Start screen
+      home: const LoginScreen(),
     );
   }
 }

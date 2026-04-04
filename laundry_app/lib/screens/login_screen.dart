@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'home_page.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -8,7 +9,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
@@ -17,19 +17,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Colors.white,
-
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
-
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 const SizedBox(height: 40),
 
                 /// Welcome Text
@@ -43,9 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-
                       SizedBox(height: 10),
-
                       Text(
                         "Get household services at a reliable\nsource, quick and affordable.\nTewekoya, Make life easy",
                         textAlign: TextAlign.center,
@@ -63,11 +57,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 /// Email
                 const Text(
                   "Email",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w500),
                 ),
-
                 const SizedBox(height: 8),
 
                 TextField(
@@ -85,11 +76,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 /// Password
                 const Text(
                   "Password",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w500),
                 ),
-
                 const SizedBox(height: 8),
 
                 TextField(
@@ -101,6 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
 
+                    /// ✅ FIXED: Toggle password visibility
                     suffixIcon: IconButton(
                       icon: Icon(
                         obscurePassword
@@ -108,15 +97,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             : Icons.visibility,
                       ),
                       onPressed: () {
-            Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-          builder: (context) => const HomePage(),
-    ),
-  );
-},
-                        
-                
+                        setState(() {
+                          obscurePassword = !obscurePassword;
+                        });
+                      },
                     ),
                   ),
                 ),
@@ -126,7 +110,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 /// Remember me + forgot password
                 Row(
                   children: [
-
                     Checkbox(
                       value: rememberMe,
                       onChanged: (value) {
@@ -135,9 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         });
                       },
                     ),
-
                     const Text("Remember me"),
-
                     const Spacer(),
                     TextButton(
                       onPressed: () {},
@@ -148,12 +129,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 20),
 
-                /// Login Button
+                /// ✅ FIXED: Login Button
                 SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xff0F6B6D),
                       shape: RoundedRectangleBorder(
@@ -162,14 +142,34 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
 
                     onPressed: () {
+                      String email = emailController.text;
+                      String password = passwordController.text;
 
+                      /// ✅ Validation
+                      if (email.isEmpty || password.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Please enter email and password"),
+                          ),
+                        );
+                        return;
+                      }
+
+                      /// Optional: Extract name from email
+                      String name = email.split("@")[0];
+
+                      /// ✅ Navigate to HomePage
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => HomePage(userEmail: name),
+                        ),
+                      );
                     },
 
                     child: const Text(
                       "Login",
-                      style: TextStyle(
-                        fontSize: 16,
-                      ),
+                      style: TextStyle(fontSize: 16),
                     ),
                   ),
                 ),
@@ -180,7 +180,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 Center(
                   child: Column(
                     children: [
-
                       OutlinedButton.icon(
                         onPressed: () {},
                         icon: Image.network(
@@ -195,9 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-
                           const Text("Don't have an account? "),
-
                           GestureDetector(
                             onTap: () {},
                             child: const Text(
