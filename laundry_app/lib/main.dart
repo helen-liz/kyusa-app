@@ -1,3 +1,4 @@
+import 'package:laundry_app/screens/get_maid_screen.dart';
 import 'package:flutter/material.dart';
 import 'screens/login_screen.dart';
 
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
       ),
 
       /// Start screen
-      home: const LoginScreen(),
+      home: GetMaidScreen(),
     );
   }
 }
