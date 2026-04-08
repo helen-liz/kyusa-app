@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'screens/login_screen.dart';
+import 'screens/sweeping_and_mopping_screen.dart';
+// import 'screens/get_maid_screen.dart'; // optional if you want to switch later
 
 void main() {
   runApp(const MyApp());
@@ -13,16 +14,18 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
-      /// App title
       title: 'Kyusa App',
 
-      /// Theme (optional but nice)
       theme: ThemeData(
-        primarySwatch: Colors.teal,
+        primaryColor: const Color(0xFF1565C0),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF1565C0),
+        ),
       ),
 
-      /// Start screen
-      home: const LoginScreen(),
+      // 🔥 THIS IS THE IMPORTANT CHANGE
+      home: const SweepingMoppingScreen(),
+      // home: const GetMaidScreen(), // switch anytime for testing
     );
   }
 }
